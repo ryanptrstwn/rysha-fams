@@ -2,7 +2,7 @@
 (function(){ let session=loadSession(),cloudTimer=null,cloudPollTimer=null,cloudPolling=false,syncing=false,realtimeClient=null,realtimeChannel=null;
 let activeFamily=localStorage.getItem('ruma-active-family')||'',auditById={},authorNames={};
 function familyDBKey(){return activeFamily?'ruma-v2-family-'+activeFamily:'ruma-v2'}
-function cloudCfg(){try{return JSON.parse(localStorage.getItem('ruma-cloud-config')||'{}')}catch(_){return {}}}
+const RYSHAFAMS_SUPABASE_DEFAULT=Object.freeze({url:'https://xhxxdbjacgzvugjracgy.supabase.co',key:'sb_publishable_MQKXBVla4xzDYaSxB67mHQ_Cnt9whMu'}); function cloudCfg(){try{let saved=JSON.parse(localStorage.getItem('ruma-cloud-config')||'null');return saved?.url&&saved?.key?saved:RYSHAFAMS_SUPABASE_DEFAULT}catch(_){return RYSHAFAMS_SUPABASE_DEFAULT}}
 function loadSession(){try{return JSON.parse(localStorage.getItem('ruma-cloud-session')||'null')}catch(_){return null}}
 function saveSession(v){session=v;if(v)localStorage.setItem('ruma-cloud-session',JSON.stringify(v));else localStorage.removeItem('ruma-cloud-session');updateCloudUI()}
 function saveCloudConfig(){let url=$('sbUrl').value.trim().replace(/\/$/,''),key=$('sbKey').value.trim();if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!key){alert('Masukkan Project URL dan anon/publishable key yang benar.');return false}localStorage.setItem('ruma-cloud-config',JSON.stringify({url,key}));updateCloudUI();toast('Konfigurasi tersimpan di perangkat ini.');return true}
