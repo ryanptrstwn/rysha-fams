@@ -29,24 +29,24 @@ body.dark .mobile button{color:#9eafa5}body.dark .mobile button.active{color:#a8
 .year-input{width:100px;max-width:100px}</style>
 <style id="rysha-daylight-responsive">
 /* Tema terang yang lembut, tetap mempertahankan aksen hijau keluarga. */
-body.dark{--g:#27634f;--g2:#347a61;--mint:#e8f3ed;--bg:#f3f7f4;--ink:#20342b;--muted:#66786e;--line:#dce7df;--red:#bd5c54;--amber:#b9822d;--blue:#4b7396;--shadow:0 6px 22px #254d3810;background:var(--bg);color:var(--ink)}
-body.dark .top{background:#ffffffed;border-color:var(--line)}
-body.dark .card,body.dark .panel,body.dark .modal{background:#fff;border-color:var(--line);color:var(--ink)}
-body.dark .select,body.dark .field input,body.dark .field select,body.dark .field textarea,body.dark .search{background:#fff;border-color:#d4e1d8;color:var(--ink)}
-body.dark .linebtn,body.dark .close{background:#f8fbf9;border-color:var(--line);color:var(--ink)}
-body.dark .tab,body.dark .mini{background:#edf3ef;color:#52685d}
-body.dark .tab.active{background:var(--g);color:#fff}
-body.dark td{border-color:#edf1ee}body.dark th{border-color:var(--line)}
-body.dark .track{background:#e8eee9}
-body.dark .pill{background:#e7f2eb;color:#28644e}body.dark .pill.out{background:#fae9e7;color:#a74740}body.dark .pill.blue{background:#eaf1f7;color:#426b90}
-body.dark .hint{background:#edf6f0;border-color:#d7e8dc;color:#456253}
-body.dark .goal,body.dark .member{border-color:var(--line)}
-body.dark .mobile{background:#fff;border-color:var(--line)}
-body.dark .mobile button{color:#718178}body.dark .mobile button.active{color:var(--g)}
-body.dark .mobilemore{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:0 15px 45px #193c2b20}
-body.dark .mobilemore-grid button{background:#edf4ef;color:#314b3d}
-body.dark .mobilemore-grid button.active{background:var(--g);color:#fff}
-body.dark .side{background:#27634f}
+body.theme-light{color-scheme:light;--g:#27634f;--g2:#347a61;--mint:#e8f3ed;--bg:#f3f7f4;--ink:#20342b;--muted:#66786e;--line:#dce7df;--red:#bd5c54;--amber:#b9822d;--blue:#4b7396;--shadow:0 6px 22px #254d3810;background:var(--bg);color:var(--ink)}
+body.theme-light .top{background:#ffffffed;border-color:var(--line)}
+body.theme-light .card,body.theme-light .panel,body.theme-light .modal{background:#fff;border-color:var(--line);color:var(--ink)}
+body.theme-light .select,body.theme-light .field input,body.theme-light .field select,body.theme-light .field textarea,body.theme-light .search{background:#fff;border-color:#d4e1d8;color:var(--ink)}
+body.theme-light .linebtn,body.theme-light .close{background:#f8fbf9;border-color:var(--line);color:var(--ink)}
+body.theme-light .tab,body.theme-light .mini{background:#edf3ef;color:#52685d}
+body.theme-light .tab.active{background:var(--g);color:#fff}
+body.theme-light td{border-color:#edf1ee}body.theme-light th{border-color:var(--line)}
+body.theme-light .track{background:#e8eee9}
+body.theme-light .pill{background:#e7f2eb;color:#28644e}body.theme-light .pill.out{background:#fae9e7;color:#a74740}body.theme-light .pill.blue{background:#eaf1f7;color:#426b90}
+body.theme-light .hint{background:#edf6f0;border-color:#d7e8dc;color:#456253}
+body.theme-light .goal,body.theme-light .member{border-color:var(--line)}
+body.theme-light .mobile{background:#fff;border-color:var(--line)}
+body.theme-light .mobile button{color:#718178}body.theme-light .mobile button.active{color:var(--g)}
+body.theme-light .mobilemore{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:0 15px 45px #193c2b20}
+body.theme-light .mobilemore-grid button{background:#edf4ef;color:#314b3d}
+body.theme-light .mobilemore-grid button.active{background:var(--g);color:#fff}
+body.theme-light .side{background:#27634f}
 @media(max-width:700px){
  html,body{width:100%;min-width:320px;overflow-x:hidden}
  .app,.main,.top,.content{width:100%;min-width:0}
@@ -73,7 +73,7 @@ body.dark .side{background:#27634f}
 @media(max-width:360px){.content{padding-inline:11px}.cards{gap:8px}.stat{padding:11px}.panel{padding:13px}}
 </style>
 </head>
-<body class="dark">
+<body class="theme-light">
 <div class="app">
 <aside class="side"><div class="brand"><div class="logo">R</div><div><b>Rysha Fams</b><small>Family finance workspace</small></div></div><div class="navlabel">KEUANGAN</div><nav class="nav" id="sideNav">
 <button class="active" data-page="dashboard"><span class="ic">⌂</span>Ringkasan</button><button data-page="transactions"><span class="ic">⇄</span>Transaksi</button><button data-page="accounts"><span class="ic">▣</span>Rekening & Dompet</button><button data-page="budget"><span class="ic">▤</span>Anggaran</button><button data-page="recurring"><span class="ic">⟳</span>Transaksi Rutin</button><button data-page="debts"><span class="ic">⇆</span>Utang & Piutang</button><button data-page="assets"><span class="ic">⌂</span>Aset Keluarga</button><button data-page="goals"><span class="ic">◎</span>Target Tabungan</button><button data-page="reports"><span class="ic">▥</span>Laporan 12 Bulan</button>
@@ -94,7 +94,7 @@ body.dark .side{background:#27634f}
 <section class="page" id="page-goals"><div class="welcome"><div><h1>Target tabungan</h1><p>Bangun tujuan finansial keluarga secara bertahap.</p></div><button class="btn primary" onclick="openGoal()">＋ Target baru</button></div><div class="panel"><div class="panelhead"><h3>Target berjalan</h3></div><div id="goalRows"></div></div></section>
 <section class="page" id="page-reports"><div class="welcome"><div><h1>Laporan 12 bulan</h1><p>Evaluasi seluruh arus kas pada tahun terpilih.</p></div><button class="btn linebtn" onclick="exportCSV()">↓ Ekspor CSV</button></div><div class="three"><div class="card kpi"><div class="sub">PEMASUKAN TAHUNAN</div><b class="green" id="annualIn">Rp0</b></div><div class="card kpi"><div class="sub">PENGELUARAN TAHUNAN</div><b class="red" id="annualOut">Rp0</b></div><div class="card kpi"><div class="sub">ARUS KAS BERSIH</div><b id="annualNet">Rp0</b></div></div><div class="panel" style="margin-top:15px"><div class="panelhead"><h3>Rekap per bulan</h3></div><div class="tablewrap"><table><thead><tr><th>BULAN</th><th>PEMASUKAN</th><th>PENGELUARAN</th><th>SISA</th><th>RASIO TABUNG</th></tr></thead><tbody id="annualRows"></tbody></table></div></div><div class="grid2"><div class="panel"><div class="panelhead"><h3>Pengeluaran per kategori</h3></div><div id="catReport"></div></div><div class="panel"><div class="panelhead"><h3>Insight keuangan</h3></div><div id="insight"></div></div></div></section>
 <section class="page" id="page-family"><div class="welcome"><div><h1>Anggota keluarga</h1><p>Kelompokkan transaksi berdasarkan siapa yang mencatat atau menggunakan uang.</p></div><button class="btn primary" onclick="openMember()">＋ Tambah anggota</button></div><div class="panel"><div class="panelhead"><h3>Profil anggota pencatat/pengguna</h3></div><div id="members"></div></div><div class="hint">Pengguna yang bisa login dikelola melalui akun Supabase dan undangan ruang keluarga pada Pengaturan. Profil anggota di bagian ini membantu menandai anggota yang terkait dengan transaksi.</div></section>
-<section class="page" id="page-settings"><div class="welcome"><div><h1>Pengaturan & backup</h1><p>Atur data lokal, ekspor cadangan, dan opsi sinkronisasi.</p></div></div><div class="two"><div class="panel"><h3>Backup & pemulihan</h3><p class="sub">Simpan semua transaksi, rekening, anggaran, aset, utang, dan target ke satu file.</p><button class="btn primary" style="margin-top:12px" onclick="backup()">↓ Unduh backup JSON</button> <button class="btn linebtn" style="margin-top:12px" onclick="$('restoreFile').click()">↑ Pulihkan backup</button><input type="file" id="restoreFile" accept=".json" hidden><p class="sub">Disarankan backup mingguan dan sebelum mengganti perangkat.</p></div><div class="panel"><h3>Cloud sync keluarga · Supabase</h3><p class="sub">Gunakan proyek Supabase Free. Masukkan Project URL dan anon/publishable key. Setiap orang login dengan akun pribadi masing-masing, kemudian bergabung ke ruang keluarga yang sama.</p>
+<section class="page" id="page-settings"><div class="welcome"><div><h1>Pengaturan & backup</h1><p>Atur data lokal, ekspor cadangan, dan opsi sinkronisasi.</p></div></div><div class="panel theme-settings"><div class="panelhead"><div><h3>Tema tampilan</h3><div class="sub">Pilih tampilan terang atau gelap. Pilihan tersimpan di perangkat ini.</div></div><span class="pill" id="themeCurrentLabel">Terang</span></div><div class="field" style="max-width:320px"><label for="themeSelect">Mode warna</label><select id="themeSelect" class="select" onchange="setTheme(this.value)"><option value="light">Light — Terang</option><option value="dark">Dark — Gelap</option></select></div></div><div class="two"><div class="panel"><h3>Backup & pemulihan</h3><p class="sub">Simpan semua transaksi, rekening, anggaran, aset, utang, dan target ke satu file.</p><button class="btn primary" style="margin-top:12px" onclick="backup()">↓ Unduh backup JSON</button> <button class="btn linebtn" style="margin-top:12px" onclick="$('restoreFile').click()">↑ Pulihkan backup</button><input type="file" id="restoreFile" accept=".json" hidden><p class="sub">Disarankan backup mingguan dan sebelum mengganti perangkat.</p></div><div class="panel"><h3>Cloud sync keluarga · Supabase</h3><p class="sub">Gunakan proyek Supabase Free. Masukkan Project URL dan anon/publishable key. Setiap orang login dengan akun pribadi masing-masing, kemudian bergabung ke ruang keluarga yang sama.</p>
 <div class="field" style="margin:10px 0"><label>Supabase Project URL</label><input id="sbUrl" placeholder="https://xxxxxxxx.supabase.co" autocomplete="url"></div>
 <div class="field" style="margin:10px 0"><label>Supabase anon / publishable key</label><input id="sbKey" placeholder="sb_publishable_... atau anon key" autocomplete="off"></div>
 <div class="field" style="margin:10px 0"><label>Email akun pribadi</label><input id="sbEmail" type="email" placeholder="nama@email.com" autocomplete="email"></div>
@@ -115,10 +115,12 @@ body.dark .side{background:#27634f}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=id=>document.getElementById(id), months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function setTheme(mode,save=true){mode=mode==='dark'?'dark':'light';document.body.classList.toggle('dark',mode==='dark');document.body.classList.toggle('theme-light',mode==='light');document.documentElement.style.colorScheme=mode;if(save)localStorage.setItem('ruma-theme',mode);let meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=mode==='dark'?'#121c18':'#eef5f0';let sel=$('themeSelect');if(sel&&sel.value!==mode)sel.value=mode;let label=$('themeCurrentLabel');if(label)label.textContent=mode==='dark'?'Gelap':'Terang';return mode}
 const incCats=['Gaji','Bonus / THR','Usaha / Freelance','Investasi','Hadiah','Lainnya'], expCats=['Belanja dapur','Makan & minum','Tagihan rumah','Transportasi & BBM','Pendidikan','Kesehatan','Cicilan / utang','Hunian & perawatan','Kebutuhan anak','Hiburan','Belanja pribadi','Sosial & donasi','Lainnya'];
 const money=n=>'Rp'+Math.round(+n||0).toLocaleString('id-ID'), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=new Date();let yr=today.getFullYear(),mo=today.getMonth(),filter='all',simpleAction=null;
 let db=readDB();
+setTheme(localStorage.getItem('ruma-theme')||'light',false);
 function blank(){return {transactions:[],accounts:[{id:'cash',name:'Tunai',type:'Tunai',opening:0},{id:'bank',name:'Rekening Bank',type:'Bank',opening:0},{id:'ewallet',name:'E-wallet',type:'E-wallet',opening:0}],budgets:{},recurring:[],debts:[],assets:[],goals:[],members:[{id:'m1',name:'Ryan (Suami)',role:'Pengelola / Saya'},{id:'m2',name:'Shahnaz (Istri)',role:'Pasangan / Anggota'}]}}
 function newId(){return crypto.randomUUID?crypto.randomUUID():('r'+Date.now().toString(36)+Math.random().toString(36).slice(2))}
 function stableLegacyId(entity,x,index){let s=JSON.stringify(x)+'|'+index,h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return 'legacy-'+entity+'-'+(h>>>0).toString(36)}
