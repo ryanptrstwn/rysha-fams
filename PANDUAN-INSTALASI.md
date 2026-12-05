@@ -36,7 +36,7 @@ Repo Pages harus publik pada paket GitHub Free, jadi kode HTML/JavaScript aplika
 2. Isi nama keluarga dan pilih **Buat ruang keluarga**.
 3. Pilih **Buat kode undangan**. Kode berlaku 7 hari dan hanya dapat digunakan sekali. Kirim kode secara pribadi kepada pasangan.
 4. Di perangkat kedua, buka situs Pages yang sama; daftarkan akun dengan email/password milik pasangan dan login. Masukkan kode lalu pilih **Gabung ruang keluarga**.
-5. Keduanya memakai akun berbeda, tetapi memilih ruang keluarga yang sama. Nama akun yang terakhir membuat/mengubah tiap transaksi tercatat di tabel transaksi dan tampil pada kolom “Diubah oleh”.
+5. Keduanya memakai akun berbeda, tetapi memilih ruang keluarga yang sama. Pada **Pengaturan & backup**, cocokkan **ID ruang aktif** di kedua perangkat; nama ruang dapat sama untuk ruang yang berbeda. Jika ada lebih dari satu ruang, pilih ruang dengan ID yang sama pada dropdown **Ruang keluarga aktif**. Nama akun yang terakhir membuat/mengubah tiap transaksi tercatat di tabel transaksi dan tampil pada kolom “Diubah oleh”.
 
 ## 4. PWA
 
@@ -50,7 +50,7 @@ Gunakan **Unduh backup JSON** secara berkala dan simpan salinan di tempat aman. 
 
 - Setiap record memakai ID unik, `revision`, pembuat/pengubah akun, dan tombstone soft-delete.
 - Penulisan memakai RPC dengan revisi yang dibaca. Penulisan bersamaan ke record berbeda punya ID berbeda. Jika dua perangkat mengubah **record yang sama** dari revisi sama, perubahan kedua ditolak dan antreannya disimpan; pilih **Ambil dari cloud** hanya setelah mengunduh backup jika ingin membuang versi lokal yang konflik.
-- Realtime aktif saat aplikasi terbuka; polling 60 detik dan retry saat kembali online menjadi cadangan. Browser tertutup atau perangkat offline tidak dapat menerima update realtime sampai tersambung kembali.
+- Realtime aktif saat aplikasi terbuka; status koneksi dan ID ruang aktif tampil pada Pengaturan. Polling 60 detik dan retry saat kembali online menjadi cadangan. Perubahan hanya disebarkan di dalam **ID ruang keluarga yang sama**; ruang keluarga berbeda tetap terpisah walau namanya sama. Browser tertutup atau perangkat offline tidak dapat menerima update realtime sampai tersambung kembali.
 - Aplikasi belum diuji pada dua akun/perangkat nyata atau terhadap proyek Supabase Anda. Sebelum dipakai dengan data penting, buat data uji terpisah dan verifikasi register/login, invite sekali pakai, tambah/edit/hapus, dua input simultan pada record berbeda, konflik edit record yang sama, backup/restore, offline/reconnect, dan PWA Android. Jangan anggap konflik multi-perangkat sudah terbukti aman sebelum pengujian itu lulus.
 
 ## Paket gratis
