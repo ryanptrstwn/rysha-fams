@@ -1,11 +1,20 @@
 # Rysha Fams — Supabase + GitHub Pages (gratis)
 
+> Paket ini sudah dirapikan agar hanya `cloud-v2.js` yang mengelola cloud. Versi sebelumnya menjalankan dua alur sekaligus: alur lama membaca `ruma_records` per akun, sementara alur keluarga memakai `ruma_family_records`. Perbedaan itu dapat membuat pasangan login berhasil tetapi edit tidak muncul pada ruang keluarga yang sama.
+
 ## Paket ini
 
 - `index.html`: aplikasi keluarga dengan fitur transaksi, rekening/dompet, anggaran, transaksi rutin, utang/piutang, aset, tabungan, laporan, backup/restore.
 - `cloud-v2.js`: login akun pribadi, undangan ruang keluarga, sinkronisasi record, antrean offline, Realtime dan polling cadangan.
 - `manifest.webmanifest`, `sw.js`, `icons/`: aset PWA.
 - `ruma-family-supabase-v2.sql`: schema baru dan fungsi RPC yang dipakai aplikasi. SQL membuat tabel baru; tidak menjatuhkan tabel `ruma_records`/`ruma_cloud_data` atau menghapus data lama.
+
+## Sebelum mulai
+
+- Terbitkan ulang seluruh file dari paket ini, termasuk `index.html`, `cloud-v2.js`, dan SQL. Jangan hanya mengganti satu file.
+- Buat backup JSON dari aplikasi lama terlebih dahulu. Simpan privat; jangan masukkan ke repository publik.
+- Periksa status cloud di Pengaturan. Untuk kedua akun, pastikan ID ruang aktif yang tampil sama. Nama ruang yang sama tidak cukup.
+- Bila akun lama sudah punya data, jalankan impor record lama setelah ruang keluarga dibuat. Impor mengambil record lama milik akun yang sedang login; proses untuk akun pasangan juga bila akun itu punya data lama.
 
 ## 1. Pasang backend Supabase
 
@@ -56,3 +65,6 @@ Gunakan **Unduh backup JSON** secara berkala dan simpan salinan di tempat aman. 
 ## Paket gratis
 
 Supabase Free saat ini mencakup database 500 MB, hingga 50.000 MAU, 2 juta pesan Realtime/bulan dan 5 GB egress; proyek yang tidak aktif selama seminggu dapat dijeda. GitHub Pages tersedia gratis untuk repo publik. Kuota dan ketentuan provider dapat berubah, jadi cek [Supabase pricing](https://supabase.com/pricing) dan [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Gratis tidak berarti tanpa batas atau jaminan uptime.
+
+
+
