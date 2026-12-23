@@ -9,6 +9,7 @@ Prototype ini mengikuti mockup Ringkasan, Transaksi, Anggaran, Rekening & Dompet
 - Login Supabase, ruang keluarga, undangan, antrean offline, dan sinkronisasi Realtime tetap memakai `cloud-v2.js` yang sama.
 - Ringkasan/grafik dihitung dari data aplikasi yang sudah ada. Tidak ada perubahan skema Supabase atau SQL.
 - Status Realtime mengikuti status koneksi Supabase. Untuk transaksi cloud dengan metadata audit, aktivitas menampilkan nama akun pembuat/pengubah dan waktu pembaruan terakhir.
+- Fondasi push Android/Chrome sudah disiapkan, tetapi membutuhkan konfigurasi Firebase Web, Supabase migration, Edge Functions, webhook, dan Cron sebelum tombol aktivasi dapat mengirim notifikasi. Lihat [PANDUAN-NOTIFIKASI.md](./PANDUAN-NOTIFIKASI.md).
 
 ## Batas prototype
 

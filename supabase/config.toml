@@ -1,0 +1,5 @@
+[functions.send-family-push]
+verify_jwt = false
+
+[functions.send-due-reminders]
+verify_jwt = false
