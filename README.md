@@ -1,20 +1,18 @@
-# Rysha Fams — versi sinkronisasi keluarga
+# Rysha Fams — prototype tampilan keluarga
 
-Paket ini mempertahankan aplikasi pencatatan keluarga dari arsip yang diberikan dan memperbaiki pemilihan alur cloud. `index.html` sebelumnya memuat sinkronisasi lama per akun sekaligus memuat `cloud-v2.js` untuk ruang keluarga bersama. Keduanya menargetkan tabel berbeda. Versi ini menghapus jalur lama sehingga perubahan dikirim ke ruang keluarga bersama dan diterima melalui Supabase Realtime.
+Prototype ini mengikuti mockup Ringkasan, Transaksi, Anggaran, Rekening & Dompet, Transaksi Rutin, Utang & Piutang, Aset Keluarga, Target Tabungan, serta Laporan. Ringkasan menyatukan arus kas, pemasukan/pengeluaran, progres anggaran, kategori pengeluaran, transaksi terbaru, dan aktivitas keluarga dalam satu dashboard yang menyesuaikan desktop maupun HP. Palet terang/gelap, ikon kategori berwarna, ilustrasi lokal, kartu ringkasan, grafik batang, diagram donat, serta susunan responsif memakai aset lokal tanpa layanan visual berbayar.
 
-## Cara memakai
+## Yang tetap berfungsi
 
-1. Buka `PANDUAN-INSTALASI.md` dan buat backup dari versi lama.
-2. Terbitkan semua file paket ke hosting HTTPS. Panduan memakai GitHub Pages.
-3. Jalankan `ruma-family-supabase-v2.sql` di Supabase SQL Editor.
-4. Buat/login akun masing-masing, buat satu ruang keluarga, lalu buat dan gunakan kode undangan.
-5. Pastikan kedua perangkat menampilkan ID ruang aktif yang sama. Buat transaksi uji dari satu perangkat dan lihat perangkat lain saat aplikasinya terbuka.
-6. Impor data lama melalui tombol yang tersedia, hanya setelah backup.
+- Tambah, edit, dan hapus transaksi, rekening, anggaran, serta fitur aplikasi lain.
+- Filter dan pencarian transaksi, ekspor CSV, backup/pulihkan, mode terang/gelap.
+- Login Supabase, ruang keluarga, undangan, antrean offline, dan sinkronisasi Realtime tetap memakai `cloud-v2.js` yang sama.
+- Ringkasan/grafik dihitung dari data aplikasi yang sudah ada. Tidak ada perubahan skema Supabase atau SQL.
+- Status Realtime mengikuti status koneksi Supabase. Untuk transaksi cloud dengan metadata audit, aktivitas menampilkan nama akun pembuat/pengubah dan waktu pembaruan terakhir.
 
-## Pilihan backend
+## Batas prototype
 
-Supabase paling cocok untuk aplikasi ini karena paket sudah menggunakan Supabase Auth, PostgreSQL, Row Level Security, fungsi transaksi dengan pemeriksaan revisi, dan Realtime. Firebase juga mendukung listener realtime dan offline, tetapi akan memerlukan pemindahan skema, login, aturan akses, dan alur konflik. Jadi mengganti provider saat ini menambah pekerjaan tanpa manfaat yang jelas untuk dua pengguna.
+- Foto anggota, koneksi bank otomatis, transfer antar rekening khusus, notifikasi push, dan riwayat lengkap setiap perubahan bukan bagian dari model data saat ini. Aktivitas menampilkan metadata terbaru per transaksi yang disediakan Supabase; data lokal lama tanpa metadata audit hanya bisa diringkas dari transaksi/anggota terkait, bukan dipastikan sebagai jejak edit.
+- Angka pada komponen visual berasal dari transaksi, rekening, anggaran, dan tahun/periode aktif. Tidak ada data contoh yang ditambahkan otomatis.
 
-Data Supabase hanya tersinkron saat perangkat terhubung internet. Realtime menyebarkan perubahan ketika aplikasi terbuka; aplikasi mengecek ulang saat kembali online dan memakai polling cadangan. Perubahan serentak pada record yang sama ditandai konflik agar satu edit tidak diam-diam menimpa edit lain.
-
-Jangan unggah backup ke repo publik. Kunci `publishable/anon` boleh berada di aplikasi web yang memakai RLS; jangan pernah memakai `service_role` atau secret key.
+Untuk dipublikasikan, unggah seluruh isi folder ini ke root repository Pages, termasuk `family-home.png`. SQL tidak perlu dijalankan ulang.
