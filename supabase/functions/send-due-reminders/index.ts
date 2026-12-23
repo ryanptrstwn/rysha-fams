@@ -22,7 +22,7 @@ Deno.serve(async (req) => {
       if (existing.length) continue;
       const tokens = await activeFamilyTokens(String(row.family_id));
       if (!tokens.length) continue;
-      const result = await sendFamilyMessage(tokens, "Pengingat Rysha Fams", `Jadwal ${item.type === "income" ? "pemasukan" : "tagihan"} keluarga jatuh tempo besok.`, `reminder-${row.record_id}-${tomorrow}`);
+      const result = await sendFamilyMessage(tokens, "Pengingat Rysha Fams", `Jadwal ${item.type === "income" ? "pemasukan" : "tagihan"} keluarga jatuh tempo besok.`, `reminder-${row.record_id}-${tomorrow}`, "./index.html?page=recurring");
       if (result.sent) {
         await adminRest("ruma_push_reminder_log?on_conflict=family_id,record_id,due_date", {
           method: "POST",

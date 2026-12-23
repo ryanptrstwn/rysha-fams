@@ -29,3 +29,8 @@ create table if not exists public.ruma_push_reminder_log (
 );
 alter table public.ruma_push_reminder_log enable row level security;
 revoke all on public.ruma_push_reminder_log from anon,authenticated;
+
+-- Server-only access used by the notification Edge Functions.
+grant select on public.ruma_family_members, public.ruma_family_records, public.ruma_push_devices to service_role;
+grant delete on public.ruma_push_devices to service_role;
+grant select,insert on public.ruma_push_reminder_log to service_role;
